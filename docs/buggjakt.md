@@ -10,13 +10,13 @@ Tid start: \_**\_ Tid slut: \_\_**
 | --- | --------------------- | ----------- | --------------------------------------------- | ------- |
 | 1   |                       |             |                                               |         |
 
-Antal buggar jag hittade i omgång 1: 15:30-15:40
+Antal buggar jag hittade i omgång 1: 15:30-15:40 Manuell testning av index.html
 Alla länkar saknas, kommer inte till någon annan sida. 'Meny' går inte att klicka vidare på.
-Dropdown-menyn med artiklar - Länk till bilder saknas.
+Dropdown-menyn med artiklar, kategorierna saknar bildlänkar.
 Kryssrutan för Bara vegetariskt - visar fel vid iklickad och urklick laddar inte in hela menyn igen.
 Varukorgen tar emot rätt antal valda artiklar men summan är nollställd.
 Meddelanderutan tar emot text- och siffertecken - men det går inte att submitta någonstan, därmed ej få iväg meddelandet.
-'Lagt i korgen' - vad gör den för nytta?
+'Lagt i korgen' visas då jag lägger till första varan och stannar kvar. Fyller inte någon funktion framgent.
 
 ## Omgång 2: läs koden (20 minuter)
 
@@ -27,10 +27,24 @@ Tid start: \_**\_ Tid slut: \_\_**
 | 1   |                         |             |                                    |         |
 
 Antal nya buggar jag hittade i omgång 2:
+korg.ts:
+taBort() använder splice() som ändrar den ursprungliga varukorgen i stället för att returnera en ny array.
+
+Om artikeln inte hittas returnerar findIndex() värdet -1. splice(-1, 1) tar då bort den sista artikeln i varukorgen.
+
+ID jämförs strikt, vilket kan ge fel om ID förekommer som både nummer och sträng.
+
+totalPris() summerar bara styckpriset och tar inte hänsyn till antalet artiklar. Beräkningen ska multiplicera priset med rad.antal.
+
+laggTill() kan skapa dubbla rader om samma ID förekommer med olika datatyper.
 
 ## Så hittade jag dem (strategi)
 
+Genom kodläsning och kontroll av funktioner.
+Testa buggarna manuellt i terminalen med Node.
+Automatisera testerna.
 Vilka metoder fungerade bäst? (Rödgröna tester? Console? Network? Läsa koden?)
+Vid manuell sökning är ESLint bra för att se fel i koden.
 
 ## Ett test per bugg
 
