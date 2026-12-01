@@ -1,4 +1,9 @@
 // Formaterar ett pris. Heltal visas utan decimaler ("35 kr"), andra med två decimaler och komma ("35,50 kr").
+// Note to self: toFixed(2) tvingar alltid fram två decimaler - därför behövs if-satsen.
 export function formateraPris(pris: number): string {
-  return pris.toFixed(2).replace(".", ",") + " kr";
+   if (Number.isInteger(pris)) {
+      return pris + " kr";
+   }
+
+   return pris.toFixed(2).replace(".", ",") + " kr";
 }
