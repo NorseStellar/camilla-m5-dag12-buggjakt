@@ -10,7 +10,9 @@
 // För tester som rör DOM: skapa element med document.createElement i testet.
 // För localStorage: localStorage.setItem("kafe-korg", "{trasig") och kontrollera att laddaKorg() inte kraschar.
 
-// Test 1:
+// // *** Test 1: Testet lägger till en vara med id som sträng. Funktionen känner
+// //inte igen ett befintligt ID när det jämförs med ett nummer. ***
+
 // import { test, assertEqual } from "./testlib";
 // import { laggTill } from "./korg";
 
@@ -18,7 +20,9 @@
 //    assertEqual(laggTill([{ id: 1, antal: 1 }], "1"), [{ id: 1, antal: 2 }]);
 // });
 
-// Test 2:
+// // *** Test 2: Testar om originalkorgen behålls oförändrad.
+// // Funktionen ändrar den ursprungliga arrayen. ***
+
 // import { test, assertEqual } from "./testlib";
 // import { taBort } from "./korg";
 
@@ -36,7 +40,8 @@
 //    ]);
 // });
 
-// Test 3:
+// // *** Test 3: Testar om ett okänt id hanteras korrekt.
+// // Funktionen riskerar att ta bort sista raden i korgen. ***
 
 // import { test, assertEqual } from "./testlib";
 // import { taBort } from "./korg";

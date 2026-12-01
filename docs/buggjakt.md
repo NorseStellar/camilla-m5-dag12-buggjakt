@@ -43,8 +43,10 @@ laggTill() kan skapa dubbla rader om samma ID förekommer med olika datatyper.
 Genom kodläsning och kontroll av funktioner.
 Testa buggarna manuellt i terminalen med Node.
 Automatisera testerna.
+
 Vilka metoder fungerade bäst? (Rödgröna tester? Console? Network? Läsa koden?)
-Vid manuell sökning är ESLint bra för att se fel i koden.
+Vid manuell sökning är ESLint bra initialt för att se fel i koden men därefter behövde
+jag mer support med testmallar som nu ligger i tests-egna.ts.
 
 ## Ett test per bugg
 
